@@ -60,7 +60,7 @@ npm run check          # build + astro check + Lighthouse >= 90 on /, /impressum
 
 `scripts/check.sh` exits 2 when no Chrome/Chromium is installed for Lighthouse; it prints what to install. On the CI-less dev box you may only be able to run `npm run build` and `npx astro check`; say so in the commit or PR message.
 
-Also grep for `TODO-CLIENT` before a deploy (`deploy.sh` refuses to run while placeholders remain).
+Also grep for `TODO-CLIENT` in `src/` and `public/` before a deploy (`deploy.sh` refuses to run while placeholders remain in deployable content; docs and scripts may mention the marker).
 
 ## Git workflow
 

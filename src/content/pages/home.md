@@ -9,4 +9,4 @@ TODO-CLIENT: Zwei bis drei Sätze zum Angebot. Wer ist die Zielgruppe, was ist d
 
 ## Kontakt
 
-Schreiben Sie eine E-Mail an <a href="mailto:TODO-CLIENT@example.com">TODO-CLIENT@example.com</a>. Wir melden uns in der Regel innerhalb eines Werktages.
+Schreiben Sie eine E-Mail an [TODO-CLIENT@example.com](mailto:TODO-CLIENT@example.com). Wir melden uns in der Regel innerhalb eines Werktages.

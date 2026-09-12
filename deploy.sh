@@ -36,9 +36,12 @@ if [[ -z "${CF_PAGES_PROJECT:-}" ]]; then
   exit 1
 fi
 
-if grep -rIl --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git --exclude-dir=.astro 'TODO-CLIENT' . >/dev/null; then
-  echo "deploy.sh: TODO-CLIENT placeholders are still present:" >&2
-  grep -rIl --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git --exclude-dir=.astro 'TODO-CLIENT' . >&2
+# Only deployable content is scanned: src/ (pages, layout, client data) and
+# public/ (static assets). Docs, scripts and skills legitimately mention the marker.
+placeholders="$(grep -rIl 'TODO-CLIENT' src public || true)"
+if [[ -n "$placeholders" ]]; then
+  echo "deploy.sh: TODO-CLIENT placeholders are still present in deployable content:" >&2
+  printf '  %s\n' $placeholders >&2
   echo "deploy.sh: fill them in before deploying. Aborting." >&2
   exit 1
 fi

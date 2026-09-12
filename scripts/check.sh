@@ -5,7 +5,6 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-PORT="${PORT:-4321}"
 MIN_SCORE="${MIN_SCORE:-90}"
 PAGES=("/" "/impressum/" "/datenschutz/")
 REPORT_DIR="${TMPDIR:-/tmp}/lighthouse-$$"
@@ -42,8 +41,19 @@ export CHROME_PATH="$chrome"
 echo "==> Using Chrome at $CHROME_PATH"
 
 # --- Serve the built site ----------------------------------------------------
+# Pick a free port (or honour $PORT) and make sure nothing else is answering on
+# it before we start, so Lighthouse cannot audit a stray dev server by accident.
+if [[ -z "${PORT:-}" ]]; then
+  PORT="$(node -e 'const s=require("net").createServer();s.listen(0,"127.0.0.1",()=>{console.log(s.address().port);s.close()})')"
+fi
+if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" 2>/dev/null; then
+  echo "check.sh: something is already listening on 127.0.0.1:$PORT; refusing to audit an unknown server." >&2
+  exit 1
+fi
+
 echo "==> Starting preview server on 127.0.0.1:$PORT"
-node node_modules/astro/astro.js preview --host 127.0.0.1 --port "$PORT" >"$REPORT_DIR.preview.log" 2>&1 &
+preview_log="$REPORT_DIR.preview.log"
+node node_modules/astro/astro.js preview --host 127.0.0.1 --port "$PORT" >"$preview_log" 2>&1 &
 preview_pid=$!
 cleanup() {
   kill "$preview_pid" 2>/dev/null || true
@@ -51,18 +61,39 @@ cleanup() {
 }
 trap cleanup EXIT
 
+ready=0
 for _ in $(seq 1 30); do
-  if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" 2>/dev/null; then break; fi
   if ! kill -0 "$preview_pid" 2>/dev/null; then
     echo "check.sh: preview server exited early:" >&2
-    cat "$REPORT_DIR.preview.log" >&2
+    cat "$preview_log" >&2
     exit 1
   fi
+  if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" 2>/dev/null; then ready=1; break; fi
   sleep 1
 done
-if ! curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" 2>/dev/null; then
+if [[ "$ready" -ne 1 ]]; then
   echo "check.sh: preview server did not become ready on port $PORT." >&2
+  cat "$preview_log" >&2
   exit 1
+fi
+
+# Verify the server answering is the one we started: the astro preview log
+# must announce this port, and the served home page must be our fresh build.
+if ! grep -q ":$PORT" "$preview_log"; then
+  echo "check.sh: preview process did not report listening on port $PORT:" >&2
+  cat "$preview_log" >&2
+  exit 1
+fi
+if ! curl -fsS "http://127.0.0.1:$PORT/" 2>/dev/null | cmp -s - dist/index.html; then
+  echo "check.sh: server on port $PORT is not serving dist/index.html; refusing to audit it." >&2
+  exit 1
+fi
+if command -v lsof >/dev/null 2>&1; then
+  listener="$(lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t 2>/dev/null | head -1 || true)"
+  if [[ -n "$listener" && "$listener" != "$preview_pid" ]]; then
+    echo "check.sh: port $PORT is owned by pid $listener, not our preview ($preview_pid)." >&2
+    exit 1
+  fi
 fi
 
 # --- Lighthouse --------------------------------------------------------------
