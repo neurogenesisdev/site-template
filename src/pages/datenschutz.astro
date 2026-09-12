@@ -1,0 +1,111 @@
+---
+/**
+ * Datenschutzerklärung (Art. 13 DSGVO) for a static site without cookies,
+ * tracking or third-party embeds. Structure is fixed; see
+ * .agents/skills/de-legal-pages/SKILL.md before changing anything.
+ * If you ever add a contact form, analytics, fonts from a CDN, maps or videos,
+ * this page MUST be extended (and a consent banner may become necessary).
+ */
+import Base from "../layouts/Base.astro";
+import { site } from "../content/site";
+const { owner, hosting } = site;
+---
+
+<Base title="Datenschutzerklärung" description={`Datenschutzerklärung von ${site.name}: Welche Daten beim Besuch dieser Website verarbeitet werden.`}>
+  <h1>Datenschutzerklärung</h1>
+
+  <h2>1. Verantwortlicher</h2>
+  <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der DSGVO ist:</p>
+  <address>
+    {owner.name}<br />
+    {owner.street}<br />
+    {owner.zipCity}<br />
+    {owner.country}<br />
+    E-Mail: <a href={`mailto:${owner.email}`}>{owner.email}</a>
+  </address>
+
+  <h2>2. Überblick</h2>
+  <p>
+    Diese Website ist eine rein statische Informationsseite. Sie setzt keine Cookies, verwendet
+    keine Analyse- oder Tracking-Dienste, bindet keine Inhalte Dritter (z.&nbsp;B. Schriftarten,
+    Karten, Videos, Social-Media-Plugins) ein und enthält keine Kontaktformulare. Personenbezogene
+    Daten werden nur in dem Umfang verarbeitet, der technisch für die Auslieferung der Website
+    erforderlich ist, sowie dann, wenn Sie uns per E-Mail kontaktieren.
+  </p>
+
+  <h2>3. Hosting und Server-Logdateien</h2>
+  <p>
+    Diese Website wird bei {hosting.provider}, {hosting.address}, gehostet (Cloudflare Pages).
+    Ansprechpartner in der EU: {hosting.euEntity}. Beim Aufruf der Website verarbeitet der Hoster
+    automatisch Informationen, die Ihr Browser übermittelt, insbesondere IP-Adresse, Datum und
+    Uhrzeit des Zugriffs, aufgerufene Seite, übertragene Datenmenge, Referrer-URL sowie
+    Browser- und Betriebssystemtyp. Diese Daten sind erforderlich, um die Website auszuliefern,
+    ihre Stabilität und Sicherheit zu gewährleisten und Angriffe abzuwehren.
+  </p>
+  <p>
+    Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und
+    effizienten Betrieb der Website). Die Verarbeitung durch den Hoster erfolgt im Rahmen eines
+    Auftragsverarbeitungsvertrags nach Art. 28 DSGVO. Cloudflare betreibt ein weltweites Netz;
+    eine Übermittlung in die USA ist durch die Zertifizierung von Cloudflare unter dem
+    EU-US Data Privacy Framework (Angemessenheitsbeschluss der EU-Kommission) sowie
+    Standardvertragsklauseln abgesichert. Weitere Informationen:
+    <a href={hosting.privacyUrl} rel="noopener">{hosting.privacyUrl}</a>.
+  </p>
+  <p>
+    Server-Logdateien werden nur so lange gespeichert, wie es für die genannten Zwecke
+    erforderlich ist, und anschließend gelöscht oder anonymisiert.
+  </p>
+
+  <h2>4. Kontaktaufnahme per E-Mail</h2>
+  <p>
+    Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre E-Mail-Adresse und die von Ihnen
+    übermittelten Angaben zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+    DSGVO, sofern die Anfrage auf einen Vertrag gerichtet ist, im Übrigen Art. 6 Abs. 1 lit. f
+    DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Die Daten werden gelöscht,
+    sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen
+    Aufbewahrungspflichten entgegenstehen.
+  </p>
+
+  <h2>5. Cookies, Analyse und Einbindung Dritter</h2>
+  <p>
+    Diese Website setzt keine Cookies und verwendet keine Webanalyse-, Tracking- oder
+    Werbedienste. Es werden keine Inhalte von Drittanbietern nachgeladen. Eine Einwilligung
+    (Cookie-Banner) ist daher nicht erforderlich.
+  </p>
+
+  <h2>6. Ihre Rechte</h2>
+  <p>Sie haben gegenüber uns folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:</p>
+  <ul>
+    <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+    <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+    <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+    <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+    <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+    <li>
+      Recht auf Widerspruch gegen Verarbeitungen, die auf Art. 6 Abs. 1 lit. f DSGVO beruhen
+      (Art. 21 DSGVO)
+    </li>
+  </ul>
+  <p>
+    Zur Ausübung Ihrer Rechte genügt eine E-Mail an
+    <a href={`mailto:${owner.email}`}>{owner.email}</a>.
+  </p>
+
+  <h2>7. Beschwerderecht bei einer Aufsichtsbehörde</h2>
+  <p>
+    Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO),
+    insbesondere in dem Mitgliedstaat Ihres gewöhnlichen Aufenthaltsorts, Ihres Arbeitsplatzes oder
+    des Orts des mutmaßlichen Verstoßes. Eine Liste der deutschen Aufsichtsbehörden finden Sie unter
+    <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/anschriften_table-node.html" rel="noopener">bfdi.bund.de</a>.
+  </p>
+
+  <h2>8. Keine automatisierte Entscheidungsfindung</h2>
+  <p>Es findet keine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) statt.</p>
+
+  <h2>9. Änderungen dieser Datenschutzerklärung</h2>
+  <p>
+    Wir passen diese Datenschutzerklärung an, sobald sich die Datenverarbeitung auf dieser Website
+    ändert oder rechtliche Vorgaben dies erfordern.
+  </p>
+  <p>Stand: {site.privacyUpdated}</p>
+</Base>

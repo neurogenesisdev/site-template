@@ -1,0 +1,75 @@
+---
+/**
+ * Impressum nach § 5 DDG (und § 18 Abs. 2 MStV, falls redaktionelle Inhalte).
+ * Structure is fixed; see .agents/skills/de-legal-pages/SKILL.md before changing anything.
+ * All personal data comes from src/content/site.ts (TODO-CLIENT placeholders).
+ */
+import Base from "../layouts/Base.astro";
+import { site } from "../content/site";
+const { owner } = site;
+---
+
+<Base title="Impressum" description={`Impressum und Anbieterkennzeichnung von ${site.name}.`}>
+  <h1>Impressum</h1>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <address>
+    {owner.name}<br />
+    {owner.profession}<br />
+    {owner.street}<br />
+    {owner.zipCity}<br />
+    {owner.country}
+  </address>
+
+  <h2>Kontakt</h2>
+  <address>
+    {owner.phone && (<>Telefon: <a href={`tel:${owner.phone.replace(/\s+/g, "")}`}>{owner.phone}</a><br /></>)}
+    E-Mail: <a href={`mailto:${owner.email}`}>{owner.email}</a>
+  </address>
+
+  <h2>Umsatzsteuer</h2>
+  {
+    owner.ustId ? (
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {owner.ustId}</p>
+    ) : (
+      <p>Kleinunternehmer im Sinne von § 19 UStG; es wird keine Umsatzsteuer ausgewiesen.</p>
+    )
+  }
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <address>
+    {owner.name}<br />
+    {owner.street}<br />
+    {owner.zipCity}
+  </address>
+
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>
+    Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+    Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).
+  </p>
+
+  <h2>Haftung für Inhalte</h2>
+  <p>
+    Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
+    Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als
+    Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den
+    allgemeinen Gesetzen verantwortlich.
+  </p>
+
+  <h2>Haftung für Links</h2>
+  <p>
+    Unser Angebot enthält gegebenenfalls Links zu externen Websites Dritter, auf deren Inhalte wir
+    keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter
+    oder Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige
+    Links umgehend entfernen.
+  </p>
+
+  <h2>Urheberrecht</h2>
+  <p>
+    Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem
+    deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung
+    außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen
+    Autors bzw. Erstellers.
+  </p>
+</Base>

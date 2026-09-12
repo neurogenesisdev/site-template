@@ -1,0 +1,23 @@
+---
+import { site } from "../content/site";
+---
+
+<header>
+  <a href="/" class="brand">{site.name}</a>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .brand {
+    display: block;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space);
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+</style>
