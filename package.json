@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "engines": {
-    "node": ">=20.3.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -16,8 +16,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^5.18.2",
-    "lighthouse": "^12.8.2",
+    "astro": "^7.3.2",
+    "lighthouse": "^13.4.1",
     "typescript": "^5.9.3"
   }
 }

@@ -53,7 +53,14 @@ fi
 
 echo "==> Starting preview server on 127.0.0.1:$PORT"
 preview_log="$REPORT_DIR.preview.log"
-node node_modules/astro/astro.js preview --host 127.0.0.1 --port "$PORT" >"$preview_log" 2>&1 &
+# Astro 7 auto-detects AI-agent environments (CLAUDECODE etc.) and then detaches
+# `astro preview` into a background daemon, which breaks our pid/port checks and
+# the cleanup below. ASTRO_PREVIEW_BACKGROUND=1 turns that auto-detection off and
+# --ignore-lock keeps this throwaway server out of Astro's preview lock file, so
+# it neither refuses to start next to a developer's own preview nor leaves a
+# stale lock behind when we kill it.
+ASTRO_PREVIEW_BACKGROUND=1 node node_modules/astro/bin/astro.mjs preview --ignore-lock \
+  --host 127.0.0.1 --port "$PORT" >"$preview_log" 2>&1 &
 preview_pid=$!
 cleanup() {
   kill "$preview_pid" 2>/dev/null || true

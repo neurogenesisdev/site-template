@@ -4,7 +4,7 @@ Small static website for a German client (Kleinunternehmer / freelancer). Read t
 
 ## Stack
 
-- Astro 5 (static output, `output: "static"`), Node 20+. Astro 6/7 need Node 22.12+; upgrade only together with Node.
+- Astro 7 (static output, `output: "static"`, `compressHTML: true` to keep HTML-aware whitespace), Node 22.19+ (Astro 7 needs 22.12+, Lighthouse 13 needs 22.19+). Upgrade Astro majors only together with Node and after reading the official upgrade guide.
 - `@astrojs/sitemap` for `sitemap-index.xml`; `src/pages/robots.txt.ts` generates `robots.txt` from `site.url`.
 - Plain CSS in `src/styles/global.css` plus scoped `<style>` blocks. No framework, no UI library.
 - No CMS, no analytics, no third-party embeds, no cookie banner. Adding any of these is a product decision for the human, not for an agent.
@@ -19,6 +19,8 @@ Small static website for a German client (Kleinunternehmer / freelancer). Read t
 | `npm run build`     | static build into `dist/`                                               |
 | `npm run preview`   | serve `dist/` locally                                                   |
 | `npm run check`     | full gate: build + `astro check` + Lighthouse (see "How to verify")     |
+
+Astro 7 detects agent sessions (e.g. `CLAUDECODE`) and then runs `astro dev` / `astro preview` as background daemons: the command returns immediately and prints JSON. Use `npx astro dev stop` / `npx astro preview stop` (or `status`, `logs`) to manage them. `scripts/check.sh` opts out of this so its preview server stays in the foreground.
 
 ## Layout of the repo
 

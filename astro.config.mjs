@@ -9,5 +9,9 @@ import { site } from "./src/content/site";
 export default defineConfig({
   site: site.url,
   output: "static",
+  // Astro 7 defaults to `compressHTML: "jsx"`, which drops the whitespace
+  // between text and an inline element across a line break (e.g. "E-Mail an\n<a>").
+  // Keep the HTML-aware behaviour so prose in the legal pages stays intact.
+  compressHTML: true,
   integrations: [sitemap()],
 });
