@@ -30,6 +30,10 @@ Before a deploy, replace every `TODO-CLIENT` in `src/content/site.ts`.
 
 The Impressum and Datenschutzerklärung here are page structures, not legal advice. The text for a real site has to be checked for that business.
 
+## Licence
+
+[MIT](LICENSE): use it, change it, build client sites with it.
+
 ## Author
 
 Luis Gordon, freelance web developer in Frankfurt am Main: [neurogenesis.dev](https://neurogenesis.dev)
